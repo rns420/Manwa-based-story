@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A cinematic manhwa-inspired story experience." />
+    <title>Inkbound | A Manhwa Story</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #0b0b0e;
+        color: #f4f1e8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        min-height: 100vh;
+        background: #0b0b0e;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 84px;
+        border-bottom: 1px solid #29292f;
+      }
+
+      .brand {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .chapter {
+        color: #aaa8a1;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.75fr);
+        gap: clamp(40px, 7vw, 100px);
+        align-items: center;
+        min-height: calc(100vh - 84px);
+        padding: 64px 0;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 24px;
+        color: #ef5b3f;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 32px;
+        height: 2px;
+        background: #ef5b3f;
+        content: "";
+      }
+
+      h1 {
+        max-width: 720px;
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(4rem, 9vw, 8.5rem);
+        font-weight: 500;
+        letter-spacing: -0.065em;
+        line-height: 0.82;
+      }
+
+      h1 span {
+        display: block;
+        color: #ef5b3f;
+        font-style: italic;
+      }
+
+      .intro {
+        max-width: 580px;
+        margin: 32px 0 0;
+        color: #bdbab2;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.05rem, 2vw, 1.3rem);
+        line-height: 1.7;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 36px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+        padding: 0 24px;
+        border: 1px solid #ef5b3f;
+        background: #ef5b3f;
+        color: #161114;
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .button.secondary {
+        border-color: #46464d;
+        background: transparent;
+        color: #f4f1e8;
+      }
+
+      .panel {
+        position: relative;
+        min-height: 530px;
+        overflow: hidden;
+        border: 1px solid #34343a;
+        background: #15151a;
+      }
+
+      .moon {
+        position: absolute;
+        top: 48px;
+        right: 40px;
+        width: 150px;
+        height: 150px;
+        border: 20px solid #ef5b3f;
+        border-radius: 50%;
+      }
+
+      .moon::after {
+        position: absolute;
+        top: -28px;
+        right: -32px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: #15151a;
+        content: "";
+      }
+
+      .slash {
+        position: absolute;
+        top: -20%;
+        left: 51%;
+        width: 2px;
+        height: 140%;
+        background: #45454d;
+        rotate: 28deg;
+      }
+
+      .figure {
+        position: absolute;
+        right: 13%;
+        bottom: -8%;
+        width: 58%;
+        height: 74%;
+        border-radius: 48% 48% 8% 8%;
+        background: #08080a;
+        rotate: -5deg;
+      }
+
+      .figure::before {
+        position: absolute;
+        top: -18%;
+        left: 27%;
+        width: 50%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #08080a;
+        content: "";
+      }
+
+      .figure::after {
+        position: absolute;
+        top: 2%;
+        left: 43%;
+        width: 30%;
+        height: 3px;
+        background: #ef5b3f;
+        box-shadow: 0 0 18px #ef5b3f;
+        content: "";
+        rotate: -2deg;
+      }
+
+      .quote {
+        position: absolute;
+        right: 28px;
+        bottom: 24px;
+        left: 28px;
+        margin: 0;
+        color: #8c8a84;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 0.92rem;
+        font-style: italic;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 800px) {
+        .shell {
+          width: min(100% - 28px, 620px);
+        }
+
+        header {
+          min-height: 72px;
+        }
+
+        main {
+          grid-template-columns: 1fr;
+          min-height: auto;
+          padding: 52px 0;
+        }
+
+        h1 {
+          font-size: clamp(3.8rem, 20vw, 7rem);
+        }
+
+        .panel {
+          min-height: 430px;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .button {
+          transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+        }
+
+        .button:hover {
+          border-color: #f4f1e8;
+          background: #f4f1e8;
+        }
+
+        .button.secondary:hover {
+          color: #0b0b0e;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="brand">Inkbound</div>
+        <div class="chapter">Season I · Chapter 01</div>
+      </header>
+      <main>
+        <section aria-labelledby="story-title">
+          <p class="eyebrow">The story begins</p>
+          <h1 id="story-title">A shadow <span>awakens.</span></h1>
+          <p class="intro">
+            In a city where every promise leaves a mark, an exiled swordsman discovers that the ink beneath his skin can rewrite fate itself.
+          </p>
+          <div class="actions">
+            <a class="button" href="#chapter-one">Read chapter one</a>
+            <a class="button secondary" href="#world">Explore the world</a>
+          </div>
+        </section>
+        <aside class="panel" aria-label="A lone figure beneath a red crescent moon">
+          <div class="moon"></div>
+          <div class="slash"></div>
+          <div class="figure"></div>
+          <p class="quote">“The night remembers every name the kingdom tried to erase.”</p>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>
